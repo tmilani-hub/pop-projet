@@ -1,11 +1,10 @@
 * {
     margin: 0;
     padding: 0;
-    font-family: "Roboto", sans-serif;
 }
 
 body {
-    min-height: 300vh;
+    min-height: 100vh;
     background-color: var(--backGround-color-base);
 }
 
