@@ -1,4 +1,3 @@
-.img-fond {
-    position: fixed;
-    z-index: -1;
+body {
+	background-image: url("/assets/fond-menu.jpg");
 }
