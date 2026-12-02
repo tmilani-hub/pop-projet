@@ -29,6 +29,11 @@
     align-items: center;
 }
 
+.flex_start_space {
+    justify-content: space-between;
+    align-items: start;
+}
+
 .flex_stretch {
     justify-content: stretch;
     align-items: stretch;

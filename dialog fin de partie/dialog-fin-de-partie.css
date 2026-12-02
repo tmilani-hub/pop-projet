@@ -15,10 +15,25 @@ body {
 	height: 100%;
 }
 
+#endGame p {
+	letter-spacing: 3px;
+}
+
+#endGame .container {
+	background-color: var(--background);
+	border: 1px solid var(--outline);
+}
+
 dialog::backdrop {
 	backdrop-filter: blur(4px);
 }
 
 .close_dialog {
-    
+	padding: 10px;
+	border-radius: 8px;
 }
+
+.color_orange {
+	color: var(--error);
+}
+
