@@ -7,3 +7,7 @@ async function fetch() {
     const data = await a.json();
     console.log(data);
 }
+
+window.addEventListener("DOMContentLoaded", ()=>{
+   let laguage = fetch()
+})
