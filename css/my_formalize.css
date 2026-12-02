@@ -5,16 +5,10 @@
 
 body {
     min-height: 100vh;
-    background-color: var(--backGround-color-base);
-}
-
-svg {
-    fill: var(--svg-color);
 }
 
 button {
     border: none;
-    background-color: var(--backGround-color-btn);
 }
 
 /*   pas besoin de plus   */
