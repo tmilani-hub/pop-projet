@@ -1,33 +1,18 @@
 :root {
-    --text-color-h1: ;
-    --text-color-base: ;
-    --text-color-body: ;
-    --text-color-section: ;
-
-    --backGround-color-base: ;
-    --backGround-color-body: ;
-    --backGround-color-section: ;
-
-    --backGround-color-btn: ;
-    --backGround-color-btn-hover-opacyti: ;
-
-    --backGround-color-headerAndFooter: ;
-
-    --svg-color: ;
-}
-
-:root.nigth-mode {
-    --text-color-h1: ;
-    --text-color-base: ;
-    --text-color-body: ;
-    --text-color-section: ;
-
-    --backGround-color-base: ;
-    --backGround-color-body: ;
-    --backGround-color-section: ;
-
-    --backGround-color-btn: ;
-    --hover-color-btn: ;
-
-    --svg-color: ;
+  --primary: #fba0fb;
+  --primary-container: #ea69f3;
+  --secondary: #40e1fc;
+  --secondary-container: #01c3df;
+  --tertiary: #b1ce42;
+  --tertiary-container: #8ea728;
+  --surface: #141123;
+  --surface-container: #1d1a2e;
+  --surface-bright: #322f45;
+  --outline: #947f90;
+  --error: #ffaca3;
+  --background: #141123;
+  --error-container: #8c0813;
+  --inverse-primary: #90219d;
+  --inverse-surface: #e2d8fd;
+  --outline-variant: #473a46;
 }
