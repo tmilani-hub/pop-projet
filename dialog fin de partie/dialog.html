@@ -19,7 +19,7 @@
 	</head>
 	<body>
 		<dialog class="Space_Grotesk" id="endGame">
-			<form class="flex flex_center" id="form_end">
+			<form class="flex flex_stretch flex_column gap_16px" id="form_end">
 				<section class="flex flex_row flex_start_space gap_32px">
 					<div class="flex flex_column flex_start gap_16px">
 						<p class="color_orange">
@@ -27,7 +27,7 @@
 							<span> · </span>
 							<span id="raison_de_fin_partie">PLUS DE VIES</span>
 						</p>
-						<h2>Recommencer la partie ?</h2>
+						<h2 class="titre_dialog">Recommencer la partie ?</h2>
 					</div>
 					<button
 						type="button"
@@ -47,7 +47,20 @@
 						</svg>
 					</button>
 				</section>
-				<section></section>
+				<section class="grid gap_16px" id="score_vies_duree">
+					<div class="container">
+						<p>SCORE FINAL</p>
+						<h3 id="score"><span id="trouver">14</span><span id="total_code">27</span></h3>
+					</div>
+					<div class="container">
+						<p>VIES</p>
+						<h3 id="vies"></h3>
+					</div>
+					<div class="container">
+						<p>DURÉE</p>
+						<h3 id="temps"></h3>
+					</div>
+				</section>
 				<section></section>
 				<section></section>
 				<section></section>

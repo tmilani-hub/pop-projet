@@ -7,7 +7,7 @@ body {
 	background-color: rgb(from var(--outline-variant) r g b / 0.7);
 	border: 1.6px solid var(--secondary-container);
 	border-radius: 16px;
-	padding: 24px;
+	padding: 32px;
 }
 
 #endGame > section {
@@ -22,6 +22,12 @@ body {
 #endGame .container {
 	background-color: var(--background);
 	border: 1px solid var(--outline);
+    padding: 14px;
+    border-radius: 16px;
+}
+
+.color_orange {
+	color: var(--error);
 }
 
 dialog::backdrop {
@@ -30,10 +36,19 @@ dialog::backdrop {
 
 .close_dialog {
 	padding: 10px;
-	border-radius: 8px;
+	border-radius: 8px !important;
 }
 
-.color_orange {
-	color: var(--error);
+.close_dialog:hover {
+	opacity: 0.75;
+}
+
+.titre_dialog {
+	font-weight: 500;
+	letter-spacing: 0.8px;
+}
+
+#score_vies_duree {
+    grid-template-columns: 1fr 1fr 1fr;
 }
 
