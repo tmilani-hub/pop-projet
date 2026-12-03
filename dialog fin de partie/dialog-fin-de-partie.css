@@ -4,10 +4,11 @@ body {
 
 #endGame {
 	color: white;
-	background-color: rgb(from var(--outline-variant) r g b / 0.7);
+	background-color: rgb(from var(--outline-variant) r g b / 0.75);
 	border: 1.6px solid var(--secondary-container);
 	border-radius: 16px;
 	padding: 32px;
+	width: 80%;
 }
 
 #endGame > section {
@@ -22,7 +23,7 @@ body {
 #endGame .container {
 	background-color: var(--background);
 	border: 1px solid var(--outline);
-    padding: 14px;
+    padding: 18px;
     border-radius: 16px;
 }
 
@@ -55,7 +56,13 @@ dialog::backdrop {
 }
 
 .p_score {
-	font-size: 12px;
+	font-size: 14px;
 	font-weight: 900;
 	color: var(--outline);
+}
+
+@media screen and (min-width: 769px) {
+	#endGame {
+		width: 70%;
+	}
 }

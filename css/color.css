@@ -24,3 +24,7 @@
 .color_blue {
 	color: var(--secondary);
 }
+
+.color_green {
+	color: var(--tertiary);
+}
