@@ -47,6 +47,26 @@
 
 /*   utile   */
 
+.padding_4px {
+	padding: 4px;
+}
+
+.padding_8px {
+	padding: 8px;
+}
+
+.padding_16px {
+	padding: 16px;
+}
+
+.padding_24px {
+	padding: 22px;
+}
+
+.padding_32px {
+	padding: 32px;
+}
+
 .gap_4px {
 	gap: 4px;
 }
