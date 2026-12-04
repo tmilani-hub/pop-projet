@@ -69,18 +69,23 @@ dialog::backdrop {
 
 #nom_des_codes_trouvers {
 	align-items: stretch;
+	max-width: 100%;
 }
 
 .nom_code {
 	background-color: var(--outline-variant);
-	color: var(--outsmart);
 	padding: 8px;
 	border-radius: 5px;
+	letter-spacing: 3px;
+	padding: 6px 12px;
+	font-weight: 300;
+	font-size: 13px;
 }
 
 #plus_de_nom {
-	background-color: var(--outline-variant);
 	color: var(--outsmart);
-	padding: 8px;
-	border-radius: 5px;
+}
+
+#plus_de_nom:hover {
+	background-color: var(--outline);
 }
