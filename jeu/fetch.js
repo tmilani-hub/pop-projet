@@ -1,13 +1,13 @@
-async function fetch() {
-    const a = await fetch('https://example.org/products.json');
-    if (!a.ok) {
-        throw new Error(`reponse status: ${a.status}`);
-    }
-
+async function laguage() {
+    const a = await fetch('http://localhost:3000/language', {
+        method: 'GET',
+    });
     const data = await a.json();
     console.log(data);
+    return await data;
 }
 
-window.addEventListener("DOMContentLoaded", ()=>{
-   let laguage = fetch()
+document.addEventListener("DOMContentLoaded", async ()=>{
+   let laguage = await fetch()
 })
+
