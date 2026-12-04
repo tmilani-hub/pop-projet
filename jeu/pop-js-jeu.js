@@ -4,6 +4,7 @@ let langages = [];
 let trouves = [];
 let erreurs = 0;
 let zoom = 1;
+let glisse = false;
 
 const $ = (id) => document.getElementById(id);
 
@@ -11,11 +12,15 @@ function reponses(langage) {
   return [langage.name, ...langage.alternatives];
 }
 
+function sansUneLettre(mot, i) {
+  return mot.slice(0, i) + mot.slice(i + 1);
+}
+
 function uneLettrePres(a, b) {
-  if (a === b || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (a[i] === b[i]) i++;
-  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a !== b && (sansUneLettre(a, i) === b || sansUneLettre(b, i) === a || sansUneLettre(a, i) === sansUneLettre(b, i))) return true;
+  }
+  return false;
 }
 
 function toast(message, type) {
@@ -27,21 +32,27 @@ function toast(message, type) {
 }
 
 function afficher() {
+  let points = 0;
+  let liste = "";
+  for (const l of trouves) {
+    points += l.points;
+    liste += `<li><img src="${l.logo}" alt="">${l.label}</li>`;
+  }
   $("trouves").textContent = trouves.length;
   $("total").textContent = langages.length;
-  $("points").textContent = trouves.reduce((total, l) => total + l.points, 0);
-  document.querySelectorAll(".croix span").forEach((croix, i) => {
-    croix.classList.toggle("erreur", i < erreurs);
-  });
-  $("liste-trouves").innerHTML = trouves.map((l) => `<li><img src="${l.logo}" alt="">${l.label}</li>`).join("");
+  $("points").textContent = points;
+  $("liste-trouves").innerHTML = liste;
+  const croix = document.querySelectorAll(".croix span");
+  for (let i = 0; i < erreurs && i < croix.length; i++) croix[i].classList.add("erreur");
 }
 
 function verifier(saisie) {
   const reponse = saisie.trim().toLowerCase();
-  if (!reponse) return;
+  if (reponse === "") return;
 
   const langage = langages.find((l) => reponses(l).includes(reponse));
-  const proche = langages.some((l) => !trouves.includes(l) && reponses(l).some((r) => r.length >= 3 && uneLettrePres(reponse, r)));
+  const restants = langages.filter((l) => !trouves.includes(l));
+  const proche = restants.some((l) => reponses(l).some((r) => r.length >= 3 && uneLettrePres(reponse, r)));
 
   if (langage && trouves.includes(langage)) toast(langage.label + " : déjà trouvé", "deja");
   else if (langage) trouves.push(langage);
@@ -53,43 +64,33 @@ function verifier(saisie) {
 
 function zoomer(valeur, x = innerWidth / 2, y = innerHeight / 2) {
   const vue = $("viewport");
-  const nouveau = Math.min(4, Math.max(1, valeur));
-  const ratio = nouveau / zoom;
+  const ratio = Math.min(4, Math.max(1, valeur)) / zoom;
   const left = (vue.scrollLeft + x) * ratio - x;
   const top = (vue.scrollTop + y) * ratio - y;
-  zoom = nouveau;
-  $("image-jeu").style.width = zoom * 100 + "%";
-  $("image-jeu").style.height = zoom * 100 + "%";
-  vue.scrollLeft = left;
-  vue.scrollTop = top;
+  zoom = zoom * ratio;
+  $("image-jeu").style.width = $("image-jeu").style.height = zoom * 100 + "%";
   $("zoom-range").value = zoom;
+  vue.scrollTo(left, top);
 }
 
-$("zoom-range").addEventListener("input", (e) => zoomer(Number(e.target.value)));
+$("zoom-range").addEventListener("input", () => zoomer(Number($("zoom-range").value)));
 $("zoom-plus").addEventListener("click", () => zoomer(zoom + 0.5));
 $("zoom-moins").addEventListener("click", () => zoomer(zoom - 0.5));
+$("viewport").addEventListener("wheel", (e) => { e.preventDefault(); zoomer(zoom - e.deltaY / 200, e.clientX, e.clientY); }, { passive: false });
 
-$("viewport").addEventListener("wheel", (e) => {
-  e.preventDefault();
-  zoomer(zoom - e.deltaY * (e.ctrlKey ? 0.01 : 0.002), e.clientX, e.clientY);
-}, { passive: false });
-
-let glisse = false;
 $("viewport").addEventListener("mousedown", () => (glisse = true));
 document.addEventListener("mouseup", () => (glisse = false));
-document.addEventListener("mousemove", (e) => {
-  if (glisse) $("viewport").scrollBy(-e.movementX, -e.movementY);
-});
+document.addEventListener("mousemove", (e) => glisse && $("viewport").scrollBy(-e.movementX, -e.movementY));
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") $("reponse").blur();
-  else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
-    $("form-reponse").classList.remove("none");
-    $("reponse").focus();
-  }
+  if (e.key === "Escape") return $("reponse").blur();
+  if (e.key.length > 1 || e.ctrlKey) return;
+  $("form-reponse").classList.remove("none");
+  $("reponse").focus();
 });
 
 $("reponse").addEventListener("blur", () => $("form-reponse").classList.add("none"));
+$("btn-tiroir").addEventListener("click", () => $("tiroir").classList.toggle("none"));
 
 $("form-reponse").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -98,14 +99,7 @@ $("form-reponse").addEventListener("submit", (e) => {
   $("reponse").blur();
 });
 
-$("btn-tiroir").addEventListener("click", () => $("tiroir").classList.toggle("none"));
-
 fetch(API_URL)
   .then((reponse) => reponse.json())
-  .then((data) => {
-    langages = data;
-    afficher();
-  })
-  .catch(() => {
-    $("toasts").innerHTML = `<div class="toast">L'API ne répond pas</div>`;
-  });
+  .then((data) => { langages = data; afficher(); })
+  .catch(() => ($("toasts").innerHTML = `<div class="toast">L'API ne répond pas</div>`));
