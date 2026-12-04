@@ -8,7 +8,7 @@ body {
 	border: 1.6px solid var(--secondary-container);
 	border-radius: 16px;
 	padding: 32px;
-	width: max-content;
+	max-width: 48%;
 }
 
 #endGame > section {
@@ -69,7 +69,7 @@ dialog::backdrop {
 
 #nom_des_codes_trouvers {
 	align-items: stretch;
-	max-width: 100%;
+	max-width: initial;
 }
 
 .nom_code {
