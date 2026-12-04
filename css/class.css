@@ -39,6 +39,10 @@
 	align-items: stretch;
 }
 
+.flex_wrap {
+	flex-wrap: wrap;
+}
+
 /*   grid    */
 
 .grid {
