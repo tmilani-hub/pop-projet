@@ -2,81 +2,136 @@
 
 <!doctype html>
 <html lang="fr">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<link rel="stylesheet" href="/css/font.css" />
-		<!-- 	Ubuntu, Space_Mono, Space_Grotesk, number_font	 -->
-		<link rel="stylesheet" href="/css/my_formalize.css" />
-		<link rel="stylesheet" href="/css/class.css" />
-		<link rel="stylesheet" href="/css/color.css" />
-		<link rel="stylesheet" href="./dialog-fin-de-partie.css" />
+        <link rel="stylesheet" href="/css/font.css" />
+        <!-- 	Ubuntu, Space_Mono, Space_Grotesk, number_font	 -->
+        <link rel="stylesheet" href="/css/my_formalize.css" />
+        <link rel="stylesheet" href="/css/class.css" />
+        <link rel="stylesheet" href="/css/color.css" />
+        <link rel="stylesheet" href="./dialog-fin-de-partie.css" />
 
-		<link rel="shortcut icon" href="/assets/logo-pop.ico" type="image/x-icon" />
+        <link
+            rel="shortcut icon"
+            href="/assets/logo-pop.ico"
+            type="image/x-icon"
+        />
 
-		<title>POP code dialog</title>
-	</head>
-	<body>
-		<dialog class="Space_Grotesk" id="endGame">
-			<form class="flex flex_stretch flex_column gap_32px" id="form_end">
-				<section class="flex flex_row flex_start_space gap_32px">
-					<div class="flex flex_column flex_start gap_16px">
-						<p class="color_orange">
-							<span id="fin_ou_non_de_partie">FIN DE PARTIE</span>
-							<span> · </span>
-							<span id="raison_de_fin_partie">PLUS DE VIES</span>
-						</p>
-						<h2 class="titre_dialog">Recommencer la partie ?</h2>
-					</div>
-					<button
-						type="button"
-						class="close_dialog flex flex_center container"
-						id="close_dialog">
-						<svg
-							width="32px"
-							height="29px"
-							viewBox="0 0 24 24"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg">
-							<path
-								fill-rule="evenodd"
-								clip-rule="evenodd"
-								d="M10.9393 12L6.9696 15.9697L8.03026 17.0304L12 13.0607L15.9697 17.0304L17.0304 15.9697L13.0607 12L17.0303 8.03039L15.9696 6.96973L12 10.9393L8.03038 6.96973L6.96972 8.03039L10.9393 12Z"
-								fill="#ffffff" />
-						</svg>
-					</button>
-				</section>
-				<section class="grid gap_16px" id="score_vies_duree">
-					<div
-						class="container flex flex_column flex_start gap_8px padding_24px">
-						<p class="p_score">SCORE FINAL</p>
-						<h3 id="score_code" class="h3_score color_blue"></h3>
-					</div>
-					<div class="container flex flex_column flex_start gap_8px">
-						<p class="p_score">VIES</p>
-						<h3 id="vies" class="h3_score color_orange"></h3>
-					</div>
-					<div class="container flex flex_column flex_start gap_8px">
-						<p class="p_score">DURÉE</p>
-						<h3 id="temps" class="h3_score"></h3>
-					</div>
-				</section>
-				<section class="container flex flex_column flex_stretch gap_8px">
-					<div class="flex flex_row flex_space gap_32px">
-						<p class="p_3eme_section">DERNIÈRES RÉFÉRENCES TROUVÉES</p>
-						<p id="nom_validee" class="color_green">14 validées</p>
-					</div>
-					<div
-						class="flex flex_row flex_start flex_wrap gap_4px"
-						id="nom_des_codes_trouvers">
-						<button class="nom_code none" id="plus_de_nom"></button>
-					</div>
-				</section>
-				<section></section>
-				<section></section>
-			</form>
-		</dialog>
-		<script src="./dialog.js"></script>
-	</body>
+        <title>POP code dialog</title>
+    </head>
+    <body>
+        <dialog class="Space_Grotesk" id="endGame">
+            <form
+                method="dialog"
+                class="flex flex_stretch flex_column gap_32px"
+                id="form_end"
+            >
+                <section class="flex flex_row flex_start_space gap_32px">
+                    <div class="flex flex_column flex_start gap_8px">
+                        <p
+                            class="color_orange"
+                            id="fin_partiePlusRaison_dialog"
+                        >
+                            FIN DE PARTIE · PLUS DE VIES
+                        </p>
+                        <h2 class="titre_dialog">Recommencer la partie ?</h2>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn_dialog flex flex_center"
+                        id="close_dialog"
+                    >
+                        <svg
+                            width="24px"
+                            height="21px"
+                            viewBox="3 3 18 18"
+                            fill="none"
+                        >
+                            <path
+                                d="M10.9393 12L6.9696 15.9697L8.03026 17.0304L12 13.0607L15.9697 17.0304L17.0304 15.9697L13.0607 12L17.0303 8.03039L15.9696 6.96973L12 10.9393L8.03038 6.96973L6.96972 8.03039L10.9393 12Z"
+                                fill="#e2d8fd"
+                            />
+                        </svg>
+                    </button>
+                </section>
+                <section class="grid gap_16px" id="score_vies_duree">
+                    <div
+                        class="container flex flex_column flex_start gap_8px padding_24px"
+                    >
+                        <p class="p_score">SCORE FINAL</p>
+                        <h3 id="score_code" class="h3_score color_blue"></h3>
+                    </div>
+                    <div class="container flex flex_column flex_start gap_8px">
+                        <p class="p_score">VIES</p>
+                        <h3 id="vies" class="h3_score color_orange"></h3>
+                    </div>
+                    <div class="container flex flex_column flex_start gap_8px">
+                        <p class="p_score">DURÉE</p>
+                        <h3 id="temps" class="h3_score"></h3>
+                    </div>
+                </section>
+                <section
+                    class="container flex flex_column flex_stretch gap_8px"
+                >
+                    <div class="flex flex_row flex_space gap_32px">
+                        <p class="p_3eme_section">
+                            DERNIÈRES RÉFÉRENCES TROUVÉES
+                        </p>
+                        <p id="nom_validee" class="color_green"></p>
+                    </div>
+                    <div
+                        class="flex flex_row flex_start flex_wrap gap_4px"
+                        id="nom_des_codes_trouvers"
+                    >
+                        <button class="nom_code none" id="plus_de_nom"></button>
+                    </div>
+                </section>
+                <section
+                    id="sect_check"
+                    class="flex flex_row flex_center gap_8px"
+                >
+                    <input
+                        type="checkbox"
+                        name="delete_save"
+                        id="delete_save"
+                        class="checkbox"
+                    />
+                    <label class="label_text Ubuntu" for="delete_save"
+                        >Effacer la sauvegarde locale précédente</label
+                    >
+                </section>
+                <section class="flex flex_row flex_end gap_8px">
+                    <button
+                        id="btn_menu"
+                        type="submit"
+                        class="Space_Grotesk btn_dialog btn_submit flex flex_center"
+                    >
+                        MENU PRINCIPAL
+                    </button>
+                    <button
+                        id="btn_restart"
+                        type="submit"
+                        class="btn_restart Space_Grotesk btn_dialog btn_submit flex flex_center gap_8px"
+                    >
+                        <svg
+                            width="11"
+                            height="11"
+                            viewBox="0 0 11 11"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M5.46884 10.9377C3.94541 10.9377 2.65308 10.4071 1.59185 9.34587C0.530615 8.28463 -9.53674e-07 6.9923 -9.53674e-07 5.46887C-9.53674e-07 3.94544 0.530615 2.65311 1.59185 1.59188C2.65308 0.530645 3.94541 2.86102e-05 5.46884 2.86102e-05C6.25942 2.86102e-05 7.01335 0.162348 7.73062 0.486985C8.44789 0.811623 9.06184 1.27769 9.57247 1.88517V2.86102e-05H10.9696V4.86199H6.10362V3.46887H8.87971C8.52416 2.86259 8.04402 2.38566 7.43931 2.03808C6.8346 1.69049 6.17778 1.5167 5.46884 1.5167C4.37102 1.5167 3.43786 1.90094 2.66939 2.66942C1.90091 3.43789 1.51667 4.37105 1.51667 5.46887C1.51667 6.5667 1.90091 7.49985 2.66939 8.26833C3.43786 9.03681 4.37102 9.42105 5.46884 9.42105C6.30846 9.42105 7.06806 9.18059 7.74765 8.69967C8.42724 8.21875 8.90725 7.58626 9.18768 6.80221H10.775C10.4612 8.01718 9.81329 9.01018 8.83116 9.78119C7.84904 10.5522 6.72826 10.9377 5.46884 10.9377Z"
+                                fill="#570067"
+                            />
+                        </svg>
+                        RECOMMENCER LA PARTIE
+                    </button>
+                </section>
+            </form>
+        </dialog>
+        <script src="./dialog.js"></script>
+    </body>
 </html>
