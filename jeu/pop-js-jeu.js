@@ -5,6 +5,7 @@ let trouves = [];
 let erreurs = 0;
 let zoom = 1;
 let glisse = false;
+const debut = Date.now();
 
 const $ = (id) => document.getElementById(id);
 
@@ -60,6 +61,20 @@ function verifier(saisie) {
   else erreurs++;
 
   afficher();
+  if (erreurs >= 3 || trouves.length === langages.length) finDePartie();
+}
+
+function finDePartie() {
+  const gagne = erreurs < 3;
+  const secondes = Math.floor((Date.now() - debut) / 1000);
+  const deux = (n) => String(n).padStart(2, "0");
+  $("fin_partiePlusRaison_dialog").textContent = gagne ? "FIN DE PARTIE · TOUT TROUVÉ" : "FIN DE PARTIE · PLUS DE VIES";
+  $("score_code").textContent = trouves.length + " / " + langages.length;
+  $("vies").textContent = 3 - erreurs + " / 3";
+  $("temps").textContent = deux(Math.floor(secondes / 60)) + " : " + deux(secondes % 60);
+  $("nom_validee").textContent = trouves.length + " validé" + (trouves.length > 1 ? "s" : "");
+  $("nom_des_codes_trouvers").innerHTML = trouves.map((l) => `<h5 class="nom_code color_blue">${l.label}</h5>`).join("");
+  $("endGame").showModal();
 }
 
 function zoomer(valeur, x = innerWidth / 2, y = innerHeight / 2) {
@@ -83,6 +98,7 @@ document.addEventListener("mouseup", () => (glisse = false));
 document.addEventListener("mousemove", (e) => glisse && $("viewport").scrollBy(-e.movementX, -e.movementY));
 
 document.addEventListener("keydown", (e) => {
+  if ($("endGame").open) return;
   if (e.key === "Escape") return $("reponse").blur();
   if (e.key.length > 1 || e.ctrlKey) return;
   $("form-reponse").classList.remove("none");
@@ -98,6 +114,10 @@ $("form-reponse").addEventListener("submit", (e) => {
   $("reponse").value = "";
   $("reponse").blur();
 });
+
+$("close_dialog").addEventListener("click", () => $("endGame").close());
+$("btn_menu").addEventListener("click", () => (location.href = "../accueil/accueil.html"));
+$("btn_restart").addEventListener("click", () => location.reload());
 
 fetch(API_URL)
   .then((reponse) => reponse.json())
