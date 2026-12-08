@@ -56,12 +56,24 @@ function verifier(saisie) {
   const proche = restants.some((l) => reponses(l).some((r) => r.length >= 3 && uneLettrePres(reponse, r)));
 
   if (langage && trouves.includes(langage)) toast(langage.label + " : déjà trouvé", "deja");
-  else if (langage) trouves.push(langage);
+  else if (langage) {
+    trouves.push(langage);
+    ficheLangage(langage);
+  }
   else if (proche) toast("Indice : à une lettre près", "");
   else erreurs++;
 
   afficher();
   if (erreurs >= 3 || trouves.length === langages.length) finDePartie();
+}
+
+function ficheLangage(langage) {
+  $("nom_L").textContent = langage.label;
+  $("point_L").textContent = "+" + langage.points + " pt" + (langage.points > 1 ? "s" : "");
+  $("description_L").textContent = langage.description;
+  $("logo_L").src = langage.logo;
+  $("logo_L").alt = "logo " + langage.label;
+  $("language_dialog").showModal();
 }
 
 function finDePartie() {
@@ -98,7 +110,7 @@ document.addEventListener("mouseup", () => (glisse = false));
 document.addEventListener("mousemove", (e) => glisse && $("viewport").scrollBy(-e.movementX, -e.movementY));
 
 document.addEventListener("keydown", (e) => {
-  if ($("endGame").open) return;
+  if ($("endGame").open || $("language_dialog").open) return;
   if (e.key === "Escape") return $("reponse").blur();
   if (e.key.length > 1 || e.ctrlKey) return;
   $("form-reponse").classList.remove("none");
@@ -115,6 +127,7 @@ $("form-reponse").addEventListener("submit", (e) => {
   $("reponse").blur();
 });
 
+$("btn_close").addEventListener("click", () => $("language_dialog").close());
 $("close_dialog").addEventListener("click", () => $("endGame").close());
 $("btn_menu").addEventListener("click", () => (location.href = "../accueil/accueil.html"));
 $("btn_restart").addEventListener("click", () => location.reload());
