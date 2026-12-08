@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../css/font.css" />
+    <link rel="stylesheet" href="../css/formalize.css" />
+    <link rel="stylesheet" href="../css/my_formalize.css" />
+    <link rel="stylesheet" href="../css/class.css" />
+    <link rel="stylesheet" href="../css/color.css" />
+    <link rel="stylesheet" href="./pop-css-jeu.css" />
+
+    <title>POP code</title>
+  </head>
+  <body class="Ubuntu">
+    <div id="viewport" class="viewport">
+      <video
+        id="image-jeu"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="../assets/fond-jeu.jpg"
+        aria-label="Décor animé du jeu"
+        draggable="false"
+      >
+        <source src="../assets/fond-jeu.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <header class="score-box flex gap_16px">
+      <span class="label">Score</span>
+      <div>
+        <p class="score">
+          <strong id="trouves">0</strong> / <span id="total">25</span>
+        </p>
+        <p><strong id="points">0</strong> pts</p>
+        <div class="croix flex gap_8px">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
+
+    <div id="music-control" class="music-control Ubuntu" hidden>
+      <label for="music-volume">Volume</label>
+      <input
+        id="music-volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="0.2"
+        aria-label="Volume de la musique"
+      />
+    </div>
+
+    <div class="zoom flex_column flex_center">
+      <span class="label">Zoom</span>
+      <button id="zoom-plus" type="button">+</button>
+      <input
+        id="zoom-range"
+        type="range"
+        min="1"
+        max="4"
+        step="0.05"
+        value="1"
+      />
+      <button id="zoom-moins" type="button">−</button>
+    </div>
+
+    <aside id="tiroir" class="tiroir none" aria-labelledby="titre-tiroir">
+      <div class="tiroir-entete">
+        <h2 id="titre-tiroir">Langages trouvés</h2>
+        <button
+          id="btn-fermer-tiroir"
+          class="btn-fermer-tiroir"
+          type="button"
+          aria-label="Fermer les langages trouvés"
+        >
+          ×
+        </button>
+      </div>
+      <ul id="liste-trouves"></ul>
+    </aside>
+
+    <dialog id="dialog-fin" class="dialog-fin Space_Grotesk" aria-labelledby="titre-fin">
+      <p class="dialog-fin-label">FIN DE PARTIE · PLUS DE VIES</p>
+      <h2 id="titre-fin">Partie terminée</h2>
+      <div class="dialog-fin-stats">
+        <section class="dialog-fin-stat">
+          <span>SCORE FINAL</span>
+          <strong id="score-final">0 pts</strong>
+        </section>
+        <section class="dialog-fin-stat">
+          <span>VIES</span>
+          <strong id="vies-fin">0 / 3</strong>
+        </section>
+        <section class="dialog-fin-stat">
+          <span>DURÉE</span>
+          <strong id="duree-fin">00:00</strong>
+        </section>
+      </div>
+      <section class="dialog-fin-found">
+        <div class="dialog-fin-found-heading">
+          <h3>Langages trouvés</h3>
+          <span id="langages-fin">0 / 25</span>
+        </div>
+        <ul id="liste-fin"></ul>
+      </section>
+      <div class="dialog-fin-actions">
+        <button id="btn-menu" type="button">Menu principal</button>
+        <button id="btn-rejouer" type="button">Recommencer</button>
+      </div>
+    </dialog>
+
+    <dialog id="popup-trouve" class="popup-trouve" aria-labelledby="popup-titre">
+      <div class="popup-trouve-visuel">
+        <img id="popup-logo" alt="" />
+      </div>
+      <div class="popup-trouve-details">
+        <button
+          id="popup-fermer"
+          class="popup-trouve-fermer"
+          type="button"
+          aria-label="Fermer la fenêtre"
+        >
+          ×
+        </button>
+        <p class="popup-trouve-surtitre">LANGAGE TROUVÉ</p>
+        <h2 id="popup-titre"></h2>
+        <p id="popup-description"></p>
+      </div>
+    </dialog>
+
+    <footer class="barre-basse flex flex_space">
+      <button id="btn-sauvegarder" class="btn Ubuntu" type="button">
+        Sauvegarder
+      </button>
+      <form id="form-reponse" class="saisie none" autocomplete="off">
+        <input id="reponse" class="Ubuntu" type="text" />
+      </form>
+      <button
+        id="btn-tiroir"
+        class="btn Ubuntu"
+        type="button"
+        aria-controls="tiroir"
+        aria-expanded="false"
+      >
+        Langages trouvés
+      </button>
+    </footer>
+
+    <div id="toasts"></div>
+    <audio id="music-player" loop preload="none"></audio>
+
+    <script src="./pop-js-jeu.js"></script>
+  </body>
+</html>
