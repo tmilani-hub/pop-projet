@@ -1,0 +1,91 @@
+body {
+	background: url("/assets/fond-jeu.jpg") center / cover;
+}
+
+#endGame {
+	color: white;
+	background-color: rgb(from var(--outline-variant) r g b / 0.75);
+	border: 1.6px solid var(--secondary-container);
+	border-radius: 16px;
+	padding: 32px;
+	width: max-content;
+}
+
+#endGame > section {
+	width: 100%;
+	height: 100%;
+}
+
+#endGame p {
+	letter-spacing: 3px;
+}
+
+#endGame .container {
+	background-color: var(--background);
+	border: 1px solid var(--outline);
+	padding: 18px;
+	border-radius: 16px;
+}
+
+dialog::backdrop {
+	backdrop-filter: blur(4px);
+}
+
+.close_dialog {
+	padding: 10px !important;
+	border-radius: 8px !important;
+}
+
+.close_dialog:hover {
+	opacity: 0.75;
+}
+
+.titre_dialog {
+	font-weight: 500;
+	letter-spacing: 0.8px;
+}
+
+#score_vies_duree {
+	grid-template-columns: 1fr 1fr 1fr;
+}
+
+.h3_score {
+	font-size: 26px;
+	font-weight: 500;
+	letter-spacing: 1.5px;
+}
+
+.p_score {
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--outsmart);
+}
+
+.p_3eme_section {
+	font-size: 18px;
+	font-weight: 500;
+	color: var(--outsmart);
+}
+
+#nom_des_codes_trouvers {
+	align-items: stretch;
+	max-width: 100%;
+}
+
+.nom_code {
+	background-color: var(--outline-variant);
+	padding: 8px;
+	border-radius: 5px;
+	letter-spacing: 3px;
+	padding: 6px 12px;
+	font-weight: 300;
+	font-size: 13px;
+}
+
+#plus_de_nom {
+	color: var(--outsmart);
+}
+
+#plus_de_nom:hover {
+	background-color: var(--outline);
+}

@@ -1,52 +1,74 @@
 <!doctype html>
 <html lang="fr">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<link rel="stylesheet" href="../css/formalize.css" />
-		<link rel="stylesheet" href="../css/my_formalize.css" />
-		<link rel="stylesheet" href="../css/class.css" />
-		<link rel="stylesheet" href="../css/color.css" />
-		<link rel="stylesheet" href="./pop-css-jeu.css" />
+    <link rel="stylesheet" href="../css/font.css" />
+    <link rel="stylesheet" href="../css/formalize.css" />
+    <link rel="stylesheet" href="../css/my_formalize.css" />
+    <link rel="stylesheet" href="../css/class.css" />
+    <link rel="stylesheet" href="../css/color.css" />
+    <link rel="stylesheet" href="./pop-css-jeu.css" />
 
-		<title>POP code</title>
-	</head>
-	<body>
-		<div id="viewport" class="viewport">
-			<img id="image-jeu" src="../assets/fond-jeu.jpg" alt="image du jeu" draggable="false" />
-		</div>
+    <title>POP code</title>
+  </head>
+  <body class="Ubuntu">
+    <div id="viewport" class="viewport">
+      <img
+        id="image-jeu"
+        src="../assets/fond-jeu.jpg"
+        alt="image du jeu"
+        draggable="false"
+      />
+    </div>
 
-		<header class="score-box">
-			<span class="label">Score</span>
-			<div>
-				<p class="score"><strong id="trouves">0</strong> / <span id="total">27</span></p>
-				<div class="croix"><span></span><span></span><span></span></div>
-			</div>
-		</header>
+    <header class="score-box flex gap_16px">
+      <span class="label">Score</span>
+      <div>
+        <p class="score">
+          <strong id="trouves">0</strong> / <span id="total">25</span>
+        </p>
+        <p><strong id="points">0</strong> pts</p>
+        <div class="croix flex gap_8px">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </header>
 
-		<div class="zoom">
-			<span class="label">Zoom</span>
-			<button id="zoom-plus" type="button">+</button>
-			<input id="zoom-range" type="range" min="1" max="4" step="0.05" value="1" />
-			<button id="zoom-moins" type="button">−</button>
-		</div>
+    <div class="zoom flex_column flex_center">
+      <span class="label">Zoom</span>
+      <button id="zoom-plus" type="button">+</button>
+      <input
+        id="zoom-range"
+        type="range"
+        min="1"
+        max="4"
+        step="0.05"
+        value="1"
+      />
+      <button id="zoom-moins" type="button">−</button>
+    </div>
 
-		<aside id="tiroir" class="tiroir">
-			<h2>Langages trouvés</h2>
-			<ul id="liste-trouves"></ul>
-		</aside>
+    <aside id="tiroir" class="tiroir none">
+      <h2>Langages trouvés</h2>
+      <ul id="liste-trouves"></ul>
+    </aside>
 
-		<footer class="barre-basse">
-			<button id="btn-sauvegarder" class="btn" type="button">Sauvegarder</button>
-			<form id="form-reponse" class="saisie" autocomplete="off">
-				<input id="reponse" type="text" placeholder="Tape le nom d'un langage de programmation…" />
-			</form>
-			<button id="btn-tiroir" class="btn" type="button">Langages trouvés</button>
-		</footer>
+    <footer class="barre-basse flex flex_space">
+      <button id="btn-sauvegarder" class="btn Ubuntu" type="button">
+        Sauvegarder
+      </button>
+      <form id="form-reponse" class="saisie none" autocomplete="off">
+        <input id="reponse" class="Ubuntu" type="text" />
+      </form>
+      <button id="btn-tiroir" class="btn Ubuntu" type="button">
+        Langages trouvés
+      </button>
+    </footer>
 
-		<div id="toasts" class="toasts"></div>
+    <div id="toasts"></div>
 
-		<script src="./pop-js-jeu.js"></script>
-	</body>
+    <script src="./pop-js-jeu.js"></script>
+  </body>
 </html>
