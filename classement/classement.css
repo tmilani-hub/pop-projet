@@ -1,0 +1,185 @@
+body {
+    background-color: #1b1831;
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    height: 100vh;
+    padding: 0;
+    overflow: hidden;
+}
+.bleu {
+    color: #5de6ff;
+}
+hr {
+    width: 100%;
+    border: 1px solid #504250;
+}
+h1,
+h2,
+h3,
+button,
+input,
+label,
+p {
+    margin: 0;
+    font-family: "Space Grotesk";
+    color: #e5deff;
+}
+button {
+    background-color: #1b1831;
+    border: 1px solid #504250;
+    border-radius: 5px;
+    padding: 10px;
+}
+.profile-liste {
+    margin-right: 20px;
+    padding: 10px;
+    width: 15%;
+    height: 97%;
+    display: flex;
+    flex-direction: column;
+}
+.profile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+.profile div h3 {
+    color: #5de6ff;
+    font-weight: 400;
+}
+.liste {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.liste button {
+    text-align: start;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+.box {
+    background-color: #0e0b23;
+    width: 85%;
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.titre {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+.buttonrose {
+    background-color: #f8acff;
+    color: #570067;
+}
+.vie {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #1f1c35;
+    border: 1px solid #504250;
+    border-radius: 5px;
+    padding: 20px;
+    width: 50%;
+}
+.explication {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.petit {
+    padding: 5px;
+}
+.nombrevie {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+.nombrevie button {
+    padding: 5px 10px;
+}
+.dificulter {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+.dificulter button:hover {
+    color: #5de6ff;
+    border: 1px solid #5de6ff;
+}
+.sesouvenir {
+    accent-color: #f8acff;
+}
+.enregistrer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.viereference {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+.reference {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #1f1c35;
+    border: 1px solid #504250;
+    border-radius: 5px;
+    padding: 20px;
+    width: 30%;
+    justify-content: space-between;
+}
+.title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.vert {
+    color: #bbd233;
+}
+.affichage {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #504250;
+    padding-top: 10px;
+}
+.rescherche {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.champrecherche {
+    background-color: #0e0b23;
+    border: none;
+}
+.champrecherche:focus {
+    outline: none;
+}
+.rescherche label {
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #0e0b23;
+    border: 1px solid #504250;
+}
+.ouvrire {
+    margin-top: auto;
+}
