@@ -19,6 +19,7 @@ h2,
 h3,
 button,
 input,
+th,
 label,
 p {
     margin: 0;
@@ -186,4 +187,51 @@ button {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+}
+table {
+    width: 100%;
+
+    background-color: #1f1c35;
+    border: 1px solid #504250;
+    border-radius: 5px;
+    border-spacing: 0;
+}
+th {
+    width: max-content;
+    text-align: start;
+    padding: 10px;
+}
+thead {
+    background-color: #1f1c35;
+
+    top: 0;
+    position: sticky;
+}
+thead th {
+    border-bottom: 1px solid #504250;
+}
+tbody th {
+    border-top: 1px solid #504250;
+}
+.modification {
+    display: flex;
+    flex-direction: column;
+}
+.rouge {
+    color: #ff1900;
+}
+.modification button {
+    border: none;
+    background: none;
+}
+.tableau {
+    padding-right: 10px;
+    overflow-y: scroll;
+    scrollbar-color: #5de6ff #504250;
+    scrollbar-width: thin;
+    height: 40%;
+    margin-top: 10px;
+}
+.logo {
+    width: 10%;
 }

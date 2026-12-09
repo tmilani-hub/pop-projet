@@ -5,12 +5,23 @@ const path = require('path');
 const app = express();
 const port = Number(process.env.PORT) || 3000;
 
+const cors = require('cors');
+app.use(
+    cors({
+        origin: ['http://localhost:5500', 'http://127.0.0.1:5500'],
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+    })
+);
+
 app.use(express.json());
 
 app.get('/music-list', async (req, res, next) => {
     try {
         const fichiers = await fs.readdir(path.join(__dirname, 'music'));
-        res.json(fichiers.filter((fichier) => path.extname(fichier).toLowerCase() === '.mp3').sort());
+        res.json(
+            fichiers.filter((fichier) => path.extname(fichier).toLowerCase() === '.mp3').sort()
+        );
     } catch (error) {
         next(error);
     }
