@@ -3,7 +3,7 @@
 }
 
 body {
-	background-image: url("/assets/fond-menu.jpg");
+	background-image: url("../assets/fond-menu.jpg");
 }
 
 .logo {

@@ -1,5 +1,5 @@
 async function laguage() {
-    const a = await fetch('http://localhost:3000/language', {
+    const a = await fetch('http://localhost/pop-projet-main/pop-projet-main/language', {
         method: 'GET',
     });
     const data = await a.json();
