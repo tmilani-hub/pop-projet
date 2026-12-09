@@ -22,7 +22,7 @@ input,
 label,
 p {
     margin: 0;
-    font-family: "Space Grotesk";
+    font-family: 'Space Grotesk';
     color: #e5deff;
 }
 button {
@@ -182,4 +182,8 @@ button {
 }
 .ouvrire {
     margin-top: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }
