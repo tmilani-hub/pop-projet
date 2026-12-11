@@ -1,0 +1,11 @@
+# POP-CODE — Back-end (WAMP64 / Apache)
+# Toute route non trouvée (hors fichiers / dossiers existants) -> back/index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    RewriteRule ^(.*)$ back/index.php?route=$1 [QSA,L]
+</IfModule>

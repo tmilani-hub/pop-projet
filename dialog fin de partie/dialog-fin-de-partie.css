@@ -1,5 +1,5 @@
 body {
-    background: url("/assets/fond-jeu.jpg") center / cover;
+    background: url("../assets/fond-jeu.jpg") center / cover;
 }
 
 #endGame {
