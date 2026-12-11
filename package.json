@@ -21,6 +21,10 @@
   },
   "homepage": "https://github.com/tmilani-hub/pop-projet#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "fs": "^0.0.1-security",
+    "net": "^1.0.2",
+    "path": "^0.12.7"
   }
 }

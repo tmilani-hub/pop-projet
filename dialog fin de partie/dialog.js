@@ -23,8 +23,6 @@ const $temps = document.getElementById("temps");
 // timer affichage
 const $vies = document.getElementById("vies");
 
-// form de fin ou de redemarage
-const $form_end = document.getElementById("form_end");
 // checkbox de delete de la sauvegarde
 const $delete_save = document.getElementById("delete_save");
 
@@ -71,20 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
 // btn pour fermer addenvent
 $close_dialog.addEventListener("click", () => {
     $endGame.close();
-});
-
-// form submit !!! a finir !!!
-$form_end.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const data = new FormData($form_end);
-
-    // sauvegarder ou non
-    const _delete = data.getAll("delete_save");
-
-    console.log(_delete);
-
-    // !---		code a ajouter pour le back 	---!
 });
 
 // afficher plus de nom grace au bouton qui apparait dés qu'il y a plus de 5 nom
