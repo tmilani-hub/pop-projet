@@ -1,8 +1,4 @@
-body {
-    background: url("../assets/fond-jeu.jpg") center / cover;
-}
-
-#endGame {
+.endGame {
     background-color: rgb(from var(--surface-bright) r g b / 0.65);
     color: var(--inverse-surface);
 
@@ -14,11 +10,12 @@ body {
     border-radius: 16px;
 }
 
-#endGame p {
+
+.endGame p {
     letter-spacing: 3px;
 }
 
-#endGame .container {
+.endGame .container {
     background-color: var(--background);
     border: 2px solid var(--outline-variant);
     padding: 18px;
@@ -73,7 +70,7 @@ dialog::backdrop {
     color: var(--outsmart);
 }
 
-#nom_des_codes_trouvers {
+.nom_des_codes_trouvers {
     align-items: stretch;
     max-width: initial;
 }
@@ -88,11 +85,11 @@ dialog::backdrop {
     font-size: 13px;
 }
 
-#plus_de_nom {
+.plus_de_nom {
     color: var(--outsmart);
 }
 
-#plus_de_nom:hover {
+.plus_de_nom:hover {
     background-color: var(--outline);
 }
 
@@ -124,7 +121,7 @@ dialog::backdrop {
 }
 
 @media screen and (min-width: 1024px) {
-    #endGame {
+    .endGame {
         max-width: 60%;
     }
 }
