@@ -1,0 +1,37 @@
+* {
+	color: white;
+}
+
+body {
+	background-image: url("../assets/fond-menu.jpg");
+}
+
+.logo {
+	max-width: 100%;
+	width: 100px;
+}
+
+.h1_number {
+	font-size: 64px;
+	font-weight: 900;
+	color: var(--secondary);
+}
+
+.desc_p {
+	width: 50%;
+	text-align: center;
+	letter-spacing: 2px;
+}
+
+.Start_game_btn {
+	margin: 24px;
+	padding: 14px 18px;
+	background-color: var(--primary-container);
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 4px;
+}
+
+.Start_game_btn:hover {
+	opacity: 0.75;
+}

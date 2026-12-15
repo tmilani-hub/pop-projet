@@ -1,5 +1,9 @@
 /*   flex   */
 
+.flex {
+    display: flex;
+}
+
 .flex_column {
     display: flex;
     flex-direction: column;
@@ -20,9 +24,19 @@
     justify-content: start;
 }
 
+.flex_end {
+    align-items: end;
+    justify-content: end;
+}
+
 .flex_space {
     justify-content: space-between;
     align-items: center;
+}
+
+.flex_start_space {
+    justify-content: space-between;
+    align-items: start;
 }
 
 .flex_stretch {
@@ -30,7 +44,37 @@
     align-items: stretch;
 }
 
+.flex_wrap {
+    flex-wrap: wrap;
+}
+
+/*   grid    */
+
+.grid {
+    display: grid;
+}
+
 /*   utile   */
+
+.padding_4px {
+    padding: 4px;
+}
+
+.padding_8px {
+    padding: 8px;
+}
+
+.padding_16px {
+    padding: 16px;
+}
+
+.padding_24px {
+    padding: 22px;
+}
+
+.padding_32px {
+    padding: 32px;
+}
 
 .gap_4px {
     gap: 4px;
@@ -72,6 +116,53 @@
     padding: 6px 8px;
     font-size: 16px;
     font-weight: 400;
+}
+
+/*	 code de la checkbox a utilisé pour la page menu	*/
+
+.checkbox {
+    margin: 1px;
+
+    appearance: none;
+    display: grid;
+    place-content: center;
+
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+
+    border-radius: 6px;
+
+    background-color: white;
+
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.checkbox::before {
+    content: "";
+
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+
+    background-color: white;
+
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+
+    transform: scale(0);
+    transition: transform 0.15s ease;
+}
+
+.checkbox:checked {
+    background-color: var(--primary);
+}
+
+.checkbox:checked::before {
+    transform: scale(1);
+}
+
+.checkbox:focus-visible {
+    outline: 0.125rem solid var(--primary);
+    outline-offset: 0.125rem;
 }
 
 /*   typo   */

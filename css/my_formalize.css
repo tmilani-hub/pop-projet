@@ -1,20 +1,14 @@
-* {
-    margin: 0;
-    padding: 0;
+* :not(dialog) {
+	margin: 0;
+	padding: 0;
 }
 
 body {
-    min-height: 100vh;
-    background-color: var(--backGround-color-base);
-}
-
-svg {
-    fill: var(--svg-color);
+	min-height: 100vh;
 }
 
 button {
-    border: none;
-    background-color: var(--backGround-color-btn);
+	border: none;
 }
 
 /*   pas besoin de plus   */
