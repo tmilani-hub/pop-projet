@@ -1,5 +1,6 @@
 const table = document.querySelector('tbody');
 const cherche = document.querySelector('.champrecherche');
+const buttonjeu = document.getElementById("jeux")
 
 async function language() {
     const a = await fetch('http://localhost:3000/language', {
@@ -61,3 +62,6 @@ cherche.addEventListener('input', async (e) => {
         }
     }
 });
+buttonjeu.addEventListener("click", ()=>{
+    
+})
