@@ -4,199 +4,224 @@
         "nom": "html",
         "libelle": "HTML",
         "description": "Langage de balisage utilisé pour structurer le contenu des pages web.",
-        "logo": "./assets/logo/11.png",
-        "acronime": null
+        "logo": "/assets/logo/11.png",
+        "acronime": null,
+        "indice": "Page affichée sur l écran de l ordinateur du bureau"
     },
     {
         "id": 2,
         "nom": "javascript",
         "libelle": "JavaScript",
         "description": "Langage de script principalement utilisé pour rendre les pages web interactives.",
-        "logo": "./assets/logo/13.png",
-        "acronime": "js"
+        "logo": "/assets/logo/13.png",
+        "acronime": "js",
+        "indice": "Boîte à pizza JS posée au sol"
     },
     {
         "id": 3,
         "nom": "css",
         "libelle": "CSS",
         "description": "Langage de feuilles de style permettant de mettre en forme et styliser le web.",
-        "logo": "./assets/logo/7.png",
-        "acronime": null
+        "logo": "/assets/logo/7.png",
+        "acronime": null,
+        "indice": "Poster ECCSS au-dessus du lit"
     },
     {
         "id": 4,
         "nom": "python",
         "libelle": "Python",
         "description": "Langage polyvalent reconnu pour sa lisibilité, utilisé en web, data et IA.",
-        "logo": "./assets/logo/18.png",
-        "acronime": "py"
+        "logo": "/assets/logo/18.png",
+        "acronime": "py",
+        "indice": "Terrarium en verre posé sur le meuble à gauche"
     },
     {
         "id": 5,
         "nom": "java",
         "libelle": "Java",
         "description": "Langage orienté objet compilé vers bytecode, très présent en entreprise et sur Android.",
-        "logo": "./assets/logo/12.png",
-        "acronime": null
+        "logo": "/assets/logo/12.png",
+        "acronime": null,
+        "indice": "Gobelet avec paille posé sur le tapis au centre"
     },
     {
         "id": 6,
         "nom": "bash",
         "libelle": "Bash",
         "description": "Interpréteur de commandes et langage de script utilisé sur les systèmes Unix et Linux.",
-        "logo": "./assets/logo/2.png",
-        "acronime": null
+        "logo": "/assets/logo/2.png",
+        "acronime": null,
+        "indice": "Boîtier noir de la console rétro posé au sol"
     },
     {
         "id": 7,
         "nom": "powershell",
         "libelle": "PowerShell",
         "description": "Shell et langage de script orienté objets développé par Microsoft pour l administration.",
-        "logo": "./assets/logo/17.png",
-        "acronime": "ps"
+        "logo": "/assets/logo/17.png",
+        "acronime": "ps",
+        "indice": "Manette de console posée à côté de la boîte à pizza"
     },
     {
         "id": 8,
         "nom": "php",
         "libelle": "PHP",
         "description": "Langage de script côté serveur conçu principalement pour le développement web.",
-        "logo": "./assets/logo/16.png",
-        "acronime": null
+        "logo": "/assets/logo/16.png",
+        "acronime": null,
+        "indice": "Poster rose Dance With Somebody au-dessus du lit"
     },
     {
         "id": 9,
         "nom": "typescript",
         "libelle": "TypeScript",
         "description": "Surensemble de JavaScript ajoutant le typage statique pour sécuriser les grands projets.",
-        "logo": "./assets/logo/25.png",
-        "acronime": "ts"
+        "logo": "/assets/logo/25.png",
+        "acronime": "ts",
+        "indice": "Clavier mécanique devant l ordinateur"
     },
     {
         "id": 10,
         "nom": "c",
         "libelle": "C",
         "description": "Langage compilé bas niveau et performant, très utilisé pour les systèmes et l embarqué.",
-        "logo": "./assets/logo/3.png",
-        "acronime": null
+        "logo": "/assets/logo/3.png",
+        "acronime": null,
+        "indice": "Poster Deep Blue à gauche"
     },
     {
         "id": 11,
         "nom": "objective-c",
         "libelle": "Objective-C",
         "description": "Langage orienté objet historiquement utilisé pour les applications macOS et iOS.",
-        "logo": "./assets/logo/15.png",
-        "acronime": "objc"
+        "logo": "/assets/logo/15.png",
+        "acronime": "objc",
+        "indice": "Ordinateur rétro beige posé sur le bureau"
     },
     {
         "id": 12,
         "nom": "ruby",
         "libelle": "Ruby",
         "description": "Langage orienté objet dynamique, connu pour sa syntaxe expressive et Ruby on Rails.",
-        "logo": "./assets/logo/20.png",
-        "acronime": "rb"
+        "logo": "/assets/logo/20.png",
+        "acronime": "rb",
+        "indice": "Réveil numérique RUBY sur la table de chevet"
     },
     {
         "id": 13,
         "nom": "go",
         "libelle": "Go",
         "description": "Langage compilé conçu par Google pour la simplicité, la concurrence et les services cloud.",
-        "logo": "./assets/logo/10.png",
-        "acronime": "golang"
+        "logo": "/assets/logo/10.png",
+        "acronime": "golang",
+        "indice": "Skateboard posé au sol au pied du lit"
     },
     {
         "id": 14,
         "nom": "assembly",
         "libelle": "Assembly",
         "description": "Langage d assemblage très proche du langage machine et de l architecture du processeur.",
-        "logo": "./assets/logo/1.png",
-        "acronime": "asm"
+        "logo": "/assets/logo/1.png",
+        "acronime": "asm",
+        "indice": "Poster Advanced Computing sur le mur de gauche"
     },
     {
         "id": 15,
         "nom": "swift",
         "libelle": "Swift",
         "description": "Langage moderne développé par Apple pour créer des applications iOS, macOS, watchOS et tvOS.",
-        "logo": "./assets/logo/24.png",
-        "acronime": null
+        "logo": "/assets/logo/24.png",
+        "acronime": null,
+        "indice": "Baskets rouges sous le bureau"
     },
     {
         "id": 16,
         "nom": "kotlin",
         "libelle": "Kotlin",
         "description": "Langage moderne interopérable avec Java, privilégié pour le développement Android.",
-        "logo": "./assets/logo/14.png",
-        "acronime": "kt"
+        "logo": "/assets/logo/14.png",
+        "acronime": "kt",
+        "indice": "Grand poster géométrique bleu K en haut à droite"
     },
     {
         "id": 17,
         "nom": "r",
         "libelle": "R",
         "description": "Langage et environnement dédié aux statistiques, à l analyse de données et à la visualisation.",
-        "logo": "./assets/logo/19.png",
-        "acronime": null
+        "logo": "/assets/logo/19.png",
+        "acronime": null,
+        "indice": "Écran de télévision cathodique enneigé à gauche"
     },
     {
         "id": 18,
         "nom": "vba",
         "libelle": "VBA",
         "description": "Visual Basic for Applications, utilisé pour automatiser des tâches dans Microsoft Office.",
-        "logo": "./assets/logo/26.png",
-        "acronime": null
+        "logo": "/assets/logo/26.png",
+        "acronime": null,
+        "indice": "Feuilles et documents posés sur le bureau à gauche"
     },
     {
         "id": 19,
         "nom": "scala",
         "libelle": "Scala",
         "description": "Langage sur la JVM combinant programmation orientée objet et programmation fonctionnelle.",
-        "logo": "./assets/logo/22.png",
-        "acronime": null
+        "logo": "/assets/logo/22.png",
+        "acronime": null,
+        "indice": "Abat-jour de la lampe de chevet"
     },
     {
         "id": 20,
         "nom": "rust",
         "libelle": "Rust",
         "description": "Langage système axé sur la performance et la sécurité mémoire sans ramasse-miettes.",
-        "logo": "./assets/logo/21.png",
-        "acronime": "rs"
+        "logo": "/assets/logo/21.png",
+        "acronime": "rs",
+        "indice": "Poster Monsters sous la lampe murale"
     },
     {
         "id": 21,
         "nom": "dart",
         "libelle": "Dart",
         "description": "Langage développé par Google, principalement utilisé avec Flutter pour des apps multiplateformes.",
-        "logo": "./assets/logo/8.png",
-        "acronime": null
+        "logo": "/assets/logo/8.png",
+        "acronime": null,
+        "indice": "Panneau d affichage en liège au-dessus de la table de chevet"
     },
     {
         "id": 22,
         "nom": "elixir",
         "libelle": "Elixir",
         "description": "Langage fonctionnel sur la machine virtuelle Erlang, taillé pour la haute disponibilité.",
-        "logo": "./assets/logo/9.png",
-        "acronime": "ex"
+        "logo": "/assets/logo/9.png",
+        "acronime": "ex",
+        "indice": "Lampe à lave rose sur l étagère murale"
     },
     {
         "id": 23,
         "nom": "clojure",
         "libelle": "Clojure",
         "description": "Dialecte moderne de Lisp fonctionnel exécuté notamment sur la JVM.",
-        "logo": "./assets/logo/5.png",
-        "acronime": "clj"
+        "logo": "/assets/logo/5.png",
+        "acronime": "clj",
+        "indice": "Horloge murale ronde au-dessus du store gauche"
     },
     {
         "id": 24,
         "nom": "webassembly",
         "libelle": "WebAssembly",
         "description": "Format binaire portable permettant d exécuter du code haute performance dans le navigateur.",
-        "logo": "./assets/logo/27.png",
-        "acronime": "wasm"
+        "logo": "/assets/logo/27.png",
+        "acronime": "wasm",
+        "indice": "Boîtier / cartouche de jeu posé au premier plan devant le coussin"
     },
     {
         "id": 25,
         "nom": "sql",
         "libelle": "SQL",
         "description": "Langage standardisé pour interroger, manipuler et gérer les bases de données relationnelles.",
-        "logo": "./assets/logo/23.png",
-        "acronime": null
+        "logo": "/assets/logo/23.png",
+        "acronime": null,
+        "indice": "Livres rangés sur l étagère murale"
     }
 ]
